@@ -84,6 +84,67 @@ export interface Lien {
   status: 'Open' | 'Released';
 }
 
+export type LeadCategory = 'Broker' | 'Developer' | 'Lender';
+export type LeadStatus = 'Hot' | 'Warm' | 'Cold' | 'Contacted' | 'Deal Closed';
+
+export interface Lead {
+  id: string;
+  category: LeadCategory;
+  name: string;
+  title: string;
+  company: string;
+  phone: string;
+  email: string;
+  website: string | null;
+  location: {
+    city: string;
+    state: string;
+    marketAreas: string[];
+  };
+  status: LeadStatus;
+  rating: number; // 1–5
+  notes: string;
+  lastContact: string | null;
+  addedDate: string;
+  // Broker-specific
+  brokerDetails?: {
+    licenseNumber: string;
+    licenseState: string;
+    licenseExpiry: string;
+    brokerage: string;
+    specialties: string[];
+    activeListings: number;
+    soldLast12Months: number;
+    avgSalePrice: number;
+    yearsExperience: number;
+    recentTransactions: { address: string; price: number; date: string; side: 'Listing' | 'Buyer' }[];
+  };
+  // Developer-specific
+  developerDetails?: {
+    companyType: string;
+    projectTypes: string[];
+    activeProjects: number;
+    completedProjects: number;
+    typicalProjectSize: string;
+    typicalBudget: string;
+    preferredFinancing: string[];
+    recentProjects: { name: string; type: string; units?: number; sqft?: number; status: string; year: number }[];
+    linkedIn: string | null;
+  };
+  // Lender-specific
+  lenderDetails?: {
+    institutionType: string;
+    loanTypes: string[];
+    minLoanAmount: number;
+    maxLoanAmount: number;
+    typicalRate: string;
+    avgClosingDays: number;
+    areasServed: string[];
+    nmlsId: string;
+    recentLoans: { propertyType: string; amount: number; rate: string; closedDate: string }[];
+  };
+}
+
 export interface Prospect {
   id: string;
   propertyId: string;

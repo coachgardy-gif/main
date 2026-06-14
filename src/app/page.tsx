@@ -6,11 +6,13 @@ import SearchBar from '@/components/SearchBar';
 import PropertyCard from '@/components/PropertyCard';
 import ProspectList from '@/components/ProspectList';
 import AddProspectModal from '@/components/AddProspectModal';
+import LeadsDashboard from '@/components/LeadsDashboard';
 import { INITIAL_PROSPECTS } from '@/lib/mockData';
-import { Building2, Users, Search } from 'lucide-react';
+import { MOCK_LEADS } from '@/lib/leadsData';
+import { Building2, Users, Search, Briefcase } from 'lucide-react';
 
 export default function HomePage() {
-  const [activeTab, setActiveTab] = useState<'search' | 'prospects'>('search');
+  const [activeTab, setActiveTab] = useState<'search' | 'prospects' | 'leads'>('search');
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [prospects, setProspects] = useState<Prospect[]>(INITIAL_PROSPECTS);
   const [modal, setModal] = useState<{
@@ -87,6 +89,16 @@ export default function HomePage() {
                 </span>
               )}
             </button>
+            <button
+              onClick={() => setActiveTab('leads')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${activeTab === 'leads' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+            >
+              <Briefcase size={13} />
+              Leads
+              <span className="bg-gray-200 text-gray-600 text-xs rounded-full w-4 h-4 flex items-center justify-center text-[10px]">
+                {MOCK_LEADS.length}
+              </span>
+            </button>
           </div>
         </div>
       </header>
@@ -124,6 +136,16 @@ export default function HomePage() {
               </div>
             )}
           </>
+        )}
+
+        {activeTab === 'leads' && (
+          <div>
+            <div className="mb-5">
+              <h2 className="font-bold text-gray-900 text-lg">Leads Dashboard</h2>
+              <p className="text-sm text-gray-500">Brokers, developers &amp; lenders in your market</p>
+            </div>
+            <LeadsDashboard leads={MOCK_LEADS} />
+          </div>
         )}
 
         {activeTab === 'prospects' && (
